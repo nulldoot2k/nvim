@@ -19,50 +19,56 @@ return {
     config = function()
       local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
-      local lspconfig = require("lspconfig")
-      lspconfig.gopls.setup({
-        capabilities = capabilities
-      })
-      lspconfig.pyright.setup({
-        capabilities = capabilities
-      })
-      lspconfig.yamlls.setup({
-        capabilities = capabilities
-      })
-      lspconfig.ts_ls.setup({
-        filetypes = { "typescript-language-server", "typescript", "typescriptreact", "typescript.tsx", "javascript", "javascriptreact", "javascript.jsx" },
+      -- Cấu hình các language server bằng vim.lsp.config
+      vim.lsp.config('gopls', {
         capabilities = capabilities,
-        cmd = { "typescript-language-server.cmd", "--stdio" }
       })
-      lspconfig.html.setup({
-        capabilities = capabilities
+      vim.lsp.config('pyright', {
+        capabilities = capabilities,
       })
-      lspconfig.yamlls.setup({
-        capabilities = capabilities
+      vim.lsp.config('yamlls', {
+        capabilities = capabilities,
       })
-      lspconfig.lua_ls.setup({
+      vim.lsp.config('ts_ls', {
+        filetypes = { "typescript", "typescriptreact", "typescript.tsx", "javascript", "javascriptreact", "javascript.jsx" }, -- Loại bỏ "typescript-language-server"
+        capabilities = capabilities,
+        cmd = { "typescript-language-server", "--stdio" }, -- Sửa .cmd thành đúng tên lệnh
+      })
+      vim.lsp.config('html', {
+        capabilities = capabilities,
+      })
+      -- Gộp yamlls thành một lần cấu hình để tránh trùng lặp
+      vim.lsp.config('lua_ls', {
         capabilities = capabilities,
         settings = {
           Lua = {
             diagnostics = {
-              globals = { 'vim' }
-            }
-          }
-        }
+              globals = { 'vim' },
+            },
+          },
+        },
       })
 
+      -- Bật các language server
+      vim.lsp.enable('gopls')
+      vim.lsp.enable('pyright')
+      vim.lsp.enable('yamlls')
+      vim.lsp.enable('ts_ls')
+      vim.lsp.enable('html')
+      vim.lsp.enable('lua_ls')
+
+      -- Cấu hình keymap cho diagnostics
       vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float)
       vim.keymap.set('n', '[d', vim.diagnostic.goto_prev)
       vim.keymap.set('n', ']d', vim.diagnostic.goto_next)
       vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist)
 
+      -- Cấu hình keymap khi LSP attach
       vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('UserLspConfig', {}),
         callback = function(ev)
           vim.bo[ev.buf].omnifunc = 'v:lua.vim.lsp.omnifunc'
           local opts = { buffer = ev.buf }
-          -- vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, opts)
-          -- vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
           vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
           vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, opts)
           vim.keymap.set('n', '<leader>k', vim.lsp.buf.signature_help, opts)
