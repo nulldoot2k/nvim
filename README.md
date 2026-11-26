@@ -65,6 +65,8 @@ For example:
 
 ## Plugin
 
+Danh sách plugin hiện tại và công dụng: [PLUGINS.md](PLUGINS.md)
+
 - `LazyVim`: Dễ dàng tùy chỉnh và mở rộng cấu hình. Thay vì phải lựa chọn giữa bắt đầu từ đầu hoặc sử dụng bản phân phối được tạo sẵn.
 
 - `Nerdtree`: Một sidebar quản lý cây thư mục của project. Tương tự như sidebar của vscode, nerdtree cung cấp function tạo bookmark, folder, file, copy, thêm, xoá, sửa... ngay trong context của nerdtree cực kì tiện lợi.

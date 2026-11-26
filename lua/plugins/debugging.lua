@@ -25,9 +25,5 @@ return {
 			dapui.close()
 		end
 
-		vim.keymap.set("n", "<leader>dt", ":DapToggleBreakpoint<CR>")
-		vim.keymap.set("n", "<leader>dc", ":DapContinue<CR>")
-		vim.keymap.set("n", "<leader>dx", ":DapTerminate<CR>")
-		vim.keymap.set("n", "<leader>do", ":DapStepOver<CR>")
 	end,
 }
