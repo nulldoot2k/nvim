@@ -1,0 +1,40 @@
+return { -- windows click open file
+  {
+    's1n7ax/nvim-window-picker',
+    name = 'window-picker',
+    event = 'VeryLazy',
+    version = '2.*',
+    config = function()
+      require("window-picker").setup({
+        filter_func = function(window_ids)
+          local current = vim.api.nvim_get_current_win()
+          return vim.tbl_filter(function(win)
+            if win == current or not vim.api.nvim_win_is_valid(win) then
+              return false
+            end
+
+            local buf = vim.api.nvim_win_get_buf(win)
+            local filetype = vim.bo[buf].filetype
+            local buftype = vim.bo[buf].buftype
+
+            if vim.wo[win].winfixbuf then
+              return false
+            end
+            if filetype == "NvimTree" or filetype == "neo-tree" then
+              return false
+            end
+            if buftype == "terminal" then
+              return false
+            end
+
+            return true
+          end, window_ids)
+        end,
+        filter_rules = {
+          -- With one target, open directly. Show F/J/D only when there are choices.
+          autoselect_one = false,
+        },
+      })
+    end
+  }
+}
