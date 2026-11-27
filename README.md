@@ -1,230 +1,204 @@
-Neovim Version Lazy
----
+# Neovim configuration
 
-Neovim là một trình soạn thảo văn bản mạnh mẽ và linh hoạt, là phiên bản nâng cấp của Vim, được phát triển với mục tiêu tăng cường hiệu suất và mở rộng khả năng tùy chỉnh.
+Cấu hình Neovim tối ưu cho Bash, WSL2 và Linux. Neovim là editor chính; Vim mặc định của hệ điều hành không được sử dụng.
 
-Cấu hình Neovim bằng Lua cho phép chỉnh và mở rộng trình soạn thảo của mình theo cách linh hoạt hơn. Lua là một ngôn ngữ lập trình nhúng nhẹ, dễ học và mạnh mẽ, được sử dụng để định nghĩa các hành vi và tùy chỉnh Neovim.
+## Tính năng chính
 
-## Directory structure
+- Lazy.nvim quản lý plugin và `lazy-lock.json` khóa phiên bản plugin.
+- LSP cho Lua, Python, YAML, JavaScript/TypeScript, HTML, JSON, Bash, Docker và C/C++.
+- Completion, snippets, Treesitter, formatter và diagnostics.
+- Formatter dùng Conform: Stylua, Black, Isort, Clang-format, Prettier, Yamlfmt và Shfmt.
+- Git với Fugitive, Gitsigns và Telescope.
+- Markdown preview trong Neovim hoặc trình duyệt.
+- Debug ưu tiên C/C++ và Python bằng DAP, Codelldb và Debugpy.
+- Neo-tree, Telescope, terminal, Trouble và Copilot.
+
+Danh sách plugin: [PLUGINS.md](PLUGINS.md). Hướng dẫn phím tắt: [NVIM_GUIDE.md](NVIM_GUIDE.md).
+
+## Cần cài nhiều không?
+
+Không cần cài thủ công từng plugin. Sau khi mở Neovim, Lazy tự cài plugin theo `lazy-lock.json`.
+
+Chỉ cần chuẩn bị:
+
+1. Neovim 0.12.6 trở lên.
+2. Git, curl, tar, unzip và ripgrep.
+3. `fd` để Telescope tìm file nhanh hơn.
+4. Node.js/npm để Mason cài một số LSP và formatter.
+5. Python 3 để dùng Pyright/Debugpy.
+6. C/C++ compiler nếu muốn build và debug C/C++.
+
+LuaRocks và Go không cần cài cho cấu hình hiện tại.
+
+## Linux và WSL2
+
+Các lệnh dưới đây dùng Bash trên Ubuntu/Debian:
 
 ```bash
-~/.config/nvim/
-├── init.lua ➡️ Tệp chính để cấu hình NeoVim
-├── lazy-lock.json ➡️ Tệp khóa dùng để tải các plugin theo yêu cầu (tùy chọn).
-├── lua/
-    ├── keymaps.lua ➡️ Định nghĩa các phím tắt và ánh xạ keyboard.
-    ├── options.lua ➡️ Định nghĩa các tùy chọn cấu hình chung.
-│   ├── plugins ➡️ Thư mục chứa các tệp Lua cấu hình cho các plugin.
+sudo apt update
+sudo apt install -y git curl wget unzip tar ripgrep fd-find \
+  python3 python3-venv python3-pip npm gcc g++ clang tmux
+
+mkdir -p "$HOME/.local/bin"
+ln -sfn /usr/bin/fdfind "$HOME/.local/bin/fd"
 ```
 
-## Function & Mode
+### Cài Neovim 0.12.6
 
-`Normal Mode (n)`: Đây là chế độ mặc định khi bạn khởi động NeoVim hoặc thoát khỏi các chế độ khác. Trong chế độ này, có thể di chuyển con trỏ, thực hiện các lệnh, chỉnh sửa nội dung và tương tác với tệp tin.
-
-`Insert Mode (i)`: Chế độ Insert cho phép nhập dữ liệu và chỉnh sửa nội dung của tệp tin. Khi ở trong chế độ này, các phím bạn ấn sẽ được hiểu là nhập liệu thay vì các lệnh.
-
-`Visual Mode (v)`: Chế độ Visual cho phép chọn văn bản trong tệp tin để thực hiện các thao tác như copy, cut, paste hoặc áp dụng các lệnh cho vùng đã chọn.
-
-`Command Line Mode (:)`: Chế độ Command Line cho phép nhập các lệnh NeoVim trực tiếp từ dòng lệnh dưới cùng của giao diện. Có thể thực hiện các lệnh như lưu tệp tin (:w), thoát khỏi NeoVim (:q), tìm kiếm (:search), ...
-
-`Visual Block Mode (<C-v>)`: Chế độ Visual Block cho phép chọn một khối block văn bản trong tệp tin theo column để thực hiện các thao tác như copy, cut, paste.
-
-`Replace Mode (R)`: Chế độ Replace cho phép ghi đè lên văn bản hiện tại mà không cần thực hiện chỉnh sửa.
-
-`Select Mode (<S-v>)`: Chế độ Select tương tự với chế độ Visual, nhưng sẽ chọn văn bản theo từng từ hoặc từng dòng.
-
-`Operator-pending Mode`: Chế độ Operator-pending là chế độ tạm thời xảy ra khi sử dụng một toán tử (như d, c, y) nhưng chưa hoàn thành lệnh. Chế độ này cho phép tiếp tục hoặc hủy bỏ lệnh.
-
-`vim.g` là một bảng (table) global trong NeoVim, cung cấp truy cập và quản lý các biến toàn cục (global variables) trong môi trường NeoVim.
-
-`vim.opt` là một bảng (table) toàn cục trong NeoVim, cung cấp truy cập và quản lý các tùy chọn (options) của NeoVim.
-
-`vim.keymap` hay `vim.api.nvim_set_keymap()` để định nghĩa các phím tắt và ánh xạ phím trong NeoVim.
-
-For example: 
-> **vim.api.nvim_set_keymap('n', '<leader>a', ':echo "Hello, World!"<CR>', {noremap = true, silent = true})**
-
-Default LazyVim keymaps
-
-| KEY  | DESCRIPTION   | MODE   |
-|-------------- | -------------- | -------------- |
-| `<C-h>`    | Go to left window     | n,t     |
-| `<C-j>`    | Go to lower window     | n,t     |
-| `<C-k>`    | Go to upper window     | n,t     |
-| `<C-l>`    | Go to right window     | n,t     |
-
-<leader> is Space by default.
-For example:
-
-| KEY  | DESCRIPTION   | MODE   |
-|-------------- | -------------- | -------------- |
-| `<leader>l`    | Lazy     | n     |
-| `<leader>f`    | Files     | n, v     |
-| `<leader>ff`    | (Telescope) Find Files (root dir)     | n     |
-
-
-## Plugin
-
-Danh sách plugin hiện tại và công dụng: [PLUGINS.md](PLUGINS.md)
-
-- `LazyVim`: Dễ dàng tùy chỉnh và mở rộng cấu hình. Thay vì phải lựa chọn giữa bắt đầu từ đầu hoặc sử dụng bản phân phối được tạo sẵn.
-
-- `Nerdtree`: Một sidebar quản lý cây thư mục của project. Tương tự như sidebar của vscode, nerdtree cung cấp function tạo bookmark, folder, file, copy, thêm, xoá, sửa... ngay trong context của nerdtree cực kì tiện lợi.
-
-- `Theme - Catppuccin`: syntax, màu sắc text, highlight ... sẽ là những thứ truyền cảm hứng khi code.
-
-- `Airline`: Hiển thị status/tabline , có thể integrate với các plugin khác để hiển thị message, status như git, nerdtree, linter.
-
-- `LSP`: Thêm một số plugin lsp để được cài đặt tự động.
-
-- `Bufferline`: cung cấp các tab trông bắt mắt, bao gồm các biểu tượng kiểu tệp và nút đóng.
-
-- `Status line`: Hỗ trợ màu sắc giao diện phù hợp với themes.
-
-- `Telescope`: Một trong những plugin được sử dụng thường xuyên nhất. Nó là một công cụ tìm kiếm có thể mở rộng trên các danh sách.
-
-- `Treesitter`: Chỉ định một số ngôn ngữ sẽ được cài đặt tự động khi khởi chạy và để nó xử lý các tệp msx dưới dạng Markdown.
-
-- `Git`: Xử lý git siêu nhanh được thực hiện hoàn toàn bằng Lua.
-
----
-
-## Install and Setup
+Nếu repository Linux cung cấp Neovim quá cũ, dùng release chính thức:
 
 ```bash
-sudo add-apt-repository universe
-sudo apt -y install libfuse2
-curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim.appimage
-chmod u+x nvim.appimage
-mv nvim.appimage nvim
-mv nvim /usr/local/bin
-git clone https://github.com/nulldoot2k/neovim-m1.git $HOME/.config/nvim
+mkdir -p "$HOME/.local/libexec/nvim-0.12.6" "$HOME/.local/bin"
+curl -fL -o /tmp/nvim-linux-x86_64.tar.gz \
+  https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-linux-x86_64.tar.gz
+tar -xzf /tmp/nvim-linux-x86_64.tar.gz \
+  --strip-components=1 -C "$HOME/.local/libexec/nvim-0.12.6"
+ln -sfn "$HOME/.local/libexec/nvim-0.12.6/bin/nvim" "$HOME/.local/bin/nvim"
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+nvim --version
+```
+
+### Clone cấu hình
+
+```bash
+mkdir -p "$HOME/.config"
+git clone https://github.com/nulldoot2k/neovim-m1.git "$HOME/.config/nvim"
 nvim
 ```
 
-For Wsl
+Nếu đã có cấu hình cũ, sao lưu trước:
 
 ```bash
-scoop install lua-language-server
-sudo apt-get -y install python3-pip python3-venv
-sudo apt-get -y install tar unzip jq curl wget tmux gcc ripgrep
-wget https://go.dev/dl/go1.20.10.linux-amd64.tar.gz
-rm -rf /usr/local/go && tar -C /usr/local -xvzf go1.20.10.linux-amd64.tar.gz
-echo "export PATH=$PATH:/usr/local/go/bin" >> ~/.bashrc
-
-cat << EOF > ~/.tmux.conf
-source-file ~/.config/tmux/tmux.conf
-EOF
-git clone https://github.com/nulldoot2k/tmux.git ~/.config/tmux
-tmux
-
-sudo apt-add-repository ppa:fish-shell/release-3
-sudo apt-get update
-sudo apt-get install fish
-chsh -s $(which fish)
-
-cat << EOF > ~/.config/fish/config.fish
-if status is-interactive
-  set -gx EDITOR nvim
-  set -gx PATH $PATH ~/.fnm ~/.yarn/bin ~/.composer/vendor/bin
-
-  # Kiểm tra xem đã có session TMUX nào chưa
-  if not set -q TMUX
-    # Tạo tên session ngẫu nhiên và ngắn gọn
-    set session_name (openssl rand -hex 2)
-
-    # Tạo session mới và kích hoạt nó
-    tmux new-session -d -s $session_name
-    tmux attach-session -d -t $session_name
-  end
-  
-  function fish_clipboard_copy
-      set -l cmdline
-      if isatty stdin
-          # Copy the current selection, or the entire commandline if that is empty.
-          # Don't use `string collect -N` here - `commandline` adds a newline.
-          set cmdline (commandline --current-selection | string collect)
-          test -n "$cmdline"; or set cmdline (commandline | string collect)
-      else
-          # Read from stdin
-          while read -lz line
-              set -a cmdline $line
-          end
-      end
-
-      if type -q pbcopy
-          printf '%s' $cmdline | pbcopy
-      else if set -q WAYLAND_DISPLAY; and type -q wl-copy
-          printf '%s' $cmdline | wl-copy
-      else if set -q DISPLAY; and type -q xsel
-          printf '%s' $cmdline | xsel --clipboard
-      else if set -q DISPLAY; and type -q xclip
-          printf '%s' $cmdline | xclip -selection clipboard
-      else if type -q clip.exe
-          printf '%s' $cmdline | clip.exe
-      end
-
-      # Copy with OSC 52; useful if we are running in an SSH session or in
-      # a container.
-      if type -q base64
-          if not isatty stdout
-              echo "fish_clipboard_copy: stdout is not a terminal" >&2
-              return 1
-          end
-          set -l encoded (printf %s $cmdline | base64 | string join '')
-          printf '\e]52;c;%s\a' "$encoded"
-          # tmux requires user configuration to interpret OSC 52 on stdout.
-          # Luckily we can still make this work for the common case by bypassing
-          # tmux and writing to its underlying terminal.
-          if set -q TMUX
-              set -l tmux_tty (tmux display-message -p '#{client_tty}')
-              or return 1
-              # The terminal might not be writable if we switched user.
-              if test -w $tmux_tty
-                  printf '\e]52;c;%s\a' "$encoded" >$tmux_tty
-              end
-          end
-      end
-  end
-end
-EOF
-
-sudo apt-get install git
-git config --global credential.helper wincred
-git config --global credential.helper "/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe"
-
-sudo apt-get install ruby-full build-essential zlib1g-dev
-echo '# Install Ruby Gems to ~/gems' >> ~/.bashrc
-echo 'export GEM_HOME="$HOME/gems"' >> ~/.bashrc
-echo 'export PATH="$HOME/gems/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
-gem install jekyll bundler
+mv "$HOME/.config/nvim" "$HOME/.config/nvim.backup.$(date +%Y%m%d-%H%M%S)"
+git clone https://github.com/nulldoot2k/neovim-m1.git "$HOME/.config/nvim"
+nvim
 ```
 
-For Windows
+### WSL2
+
+Trong PowerShell:
+
+```powershell
+wsl --update
+wsl -d Ubuntu-24.04
+```
+
+Sau đó chạy các lệnh Linux bên trong WSL. Cấu hình WSL nằm ở `/home/<user>/.config/nvim`. Không trộn cấu hình Windows native với cấu hình WSL vì mỗi môi trường có PATH và binary riêng.
+
+## Windows native
+
+Mở PowerShell hoặc Windows Terminal:
+
+```powershell
+winget install Neovim.Neovim
+winget install Git.Git
+winget install BurntSushi.ripgrep.MSVC
+```
+
+Clone vào thư mục Windows của Neovim:
+
+```powershell
+git clone https://github.com/nulldoot2k/neovim-m1.git "$env:LOCALAPPDATA\nvim"
+nvim
+```
+
+Đường dẫn cấu hình Windows là `C:\Users\<user>\AppData\Local\nvim`. Nếu dùng Scoop, có thể cài thêm `fd`, `nodejs`, `python`, `gcc` và `make`.
+
+## Lần chạy đầu tiên
+
+Mở Neovim:
 
 ```bash
-7zip
-bottom
-dark
-fzf
-gcc
-jq
-lazygit
-marktext
-msys2
-neovim
-oh-my-posh
-pandoc
-python
-ripgrep
-scoop
-shellcheck
-stylua
-win32yank
-wsl-ubuntu2004
+nvim
 ```
 
-```bash
-ctrl+q -> boi den text
+Lazy sẽ cài plugin từ lockfile. Nếu cần đồng bộ thủ công:
+
+```vim
+:Lazy sync
 ```
+
+Cài LSP, formatter và debug adapter qua Mason:
+
+```vim
+:MasonInstall lua-language-server pyright yaml-language-server typescript-language-server html-lsp clangd bash-language-server dockerfile-language-server json-lsp
+:MasonInstall stylua black isort clang-format prettier yamlfmt shfmt
+:MasonInstall codelldb debugpy
+```
+
+> Cấu hình không tự tải LSP lúc startup để giữ Neovim nhanh. Bước `:MasonInstall` chỉ cần chạy một lần trên mỗi máy.
+
+Kiểm tra:
+
+```vim
+:checkhealth
+:Lazy
+:Mason
+:LspInfo
+:ConformInfo
+```
+
+## Cập nhật và lock plugin
+
+```vim
+:Lazy update
+:Lazy lock
+```
+
+Sau đó commit lockfile:
+
+```bash
+git add lazy-lock.json
+git commit -m "chore: update plugin lockfile"
+git push
+```
+
+`lazy-lock.json` phải được commit lên Git để máy khác clone repo và dùng đúng commit plugin.
+
+## Xử lý lỗi thường gặp
+
+### Neovim vẫn là Vim cũ
+
+```bash
+command -v nvim
+nvim --version
+```
+
+Đảm bảo `$HOME/.local/bin` đứng trước PATH cũ. Trong WSL, không dùng nhầm `nvim.exe` của Windows.
+
+### LSP không chạy
+
+```vim
+:set filetype?
+:LspInfo
+:Mason
+```
+
+Nếu server chưa có, chạy lại `:MasonInstall` với package tương ứng.
+
+### Formatter không chạy
+
+```vim
+:ConformInfo
+:set filetype?
+```
+
+Phím format là `Space f`.
+
+### Markdown preview trình duyệt bị lỗi
+
+```vim
+:Lazy sync
+:checkhealth
+```
+
+Preview trong Neovim dùng render-markdown.nvim; preview trình duyệt dùng markdown-preview.nvim.
+
+## Tham khảo
+
+- [Neovim releases](https://github.com/neovim/neovim/releases)
+- [lazy.nvim](https://github.com/folke/lazy.nvim)
+- [Mason.nvim](https://github.com/mason-org/mason.nvim)
+- [Conform.nvim](https://github.com/stevearc/conform.nvim)
+- [nvim-dap](https://github.com/mfussenegger/nvim-dap)

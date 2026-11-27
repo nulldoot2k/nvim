@@ -50,12 +50,6 @@ map("n", "<leader>tf", "<cmd>Telescope git_files<CR>", { desc = "Git files" })
 map("n", "<C-n>", "<cmd>Neotree filesystem reveal left focus<CR>", { desc = "File tree" })
 map("n", "<leader>bf", "<cmd>Neotree buffers reveal float<CR>", { desc = "Buffer tree" })
 
--- Debugging
-map("n", "<leader>dt", "<cmd>DapToggleBreakpoint<CR>", { desc = "Toggle breakpoint" })
-map("n", "<leader>dc", "<cmd>DapContinue<CR>", { desc = "Continue debugging" })
-map("n", "<leader>dx", "<cmd>DapTerminate<CR>", { desc = "Terminate debugging" })
-map("n", "<leader>do", "<cmd>DapStepOver<CR>", { desc = "Debug step over" })
-
 -- Diagnostics and LSP
 map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 map("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
@@ -95,7 +89,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts)
     map("n", "gr", vim.lsp.buf.references, opts)
     map("n", "<leader>f", function()
-      vim.lsp.buf.format({ async = true })
+      local ok, conform = pcall(require, "conform")
+      if ok then
+        conform.format({ async = true, lsp_format = "fallback" })
+      else
+        vim.lsp.buf.format({ async = true })
+      end
     end, opts)
   end,
 })
