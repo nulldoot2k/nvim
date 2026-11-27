@@ -43,14 +43,12 @@ Danh sách plugin đang được dùng trong cấu hình Neovim này.
 
 | Plugin | Công dụng |
 |---|---|
-| `neovim/nvim-lspconfig` | Cấu hình và khởi chạy language server cho Lua, Python, YAML, TypeScript, HTML, C/C++, Bash, Docker và JSON. |
+| `neovim/nvim-lspconfig` | Cấu hình và khởi chạy language server cho Lua, Python, YAML, JavaScript, HTML, C/C++, Bash, Docker và JSON. |
 | `hrsh7th/nvim-cmp` | Completion framework trong Neovim. |
 | `hrsh7th/cmp-nvim-lsp` | Nguồn completion từ LSP. |
 | `saadparwaiz1/cmp_luasnip` | Kết nối completion với LuaSnip. |
 | `L3MON4D3/LuaSnip` | Snippet engine. |
 | `onsails/lspkind.nvim` | Hiển thị icon và loại symbol trong completion menu. |
-| `zbirenbaum/copilot.lua` | Tích hợp GitHub Copilot. |
-| `zbirenbaum/copilot-cmp` | Đưa gợi ý Copilot vào completion menu của nvim-cmp. |
 
 ## Git và debugging
 

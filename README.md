@@ -5,13 +5,13 @@ Cấu hình Neovim tối ưu cho Bash, WSL2 và Linux. Neovim là editor chính;
 ## Tính năng chính
 
 - Lazy.nvim quản lý plugin và `lazy-lock.json` khóa phiên bản plugin.
-- LSP cho Lua, Python, YAML, JavaScript/TypeScript, HTML, JSON, Bash, Docker và C/C++.
+- LSP cho Lua, Python, YAML, JavaScript, HTML, JSON, Bash, Docker và C/C++.
 - Completion, snippets, Treesitter, formatter và diagnostics.
 - Formatter dùng Conform: Stylua, Black, Isort, Clang-format, Prettier, Yamlfmt và Shfmt.
 - Git với Fugitive, Gitsigns và Telescope.
 - Markdown preview trong Neovim hoặc trình duyệt.
 - Debug ưu tiên C/C++ và Python bằng DAP, Codelldb và Debugpy.
-- Neo-tree, Telescope, terminal, Trouble và Copilot.
+- Neo-tree, Telescope, terminal và Trouble.
 
 Danh sách plugin: [PLUGINS.md](PLUGINS.md). Hướng dẫn phím tắt: [NVIM_GUIDE.md](NVIM_GUIDE.md).
 
@@ -24,9 +24,10 @@ Chỉ cần chuẩn bị:
 1. Neovim 0.12.6 trở lên.
 2. Git, curl, tar, unzip và ripgrep.
 3. `fd` để Telescope tìm file nhanh hơn.
-4. Node.js/npm để Mason cài một số LSP và formatter.
-5. Python 3 để dùng Pyright/Debugpy.
-6. C/C++ compiler nếu muốn build và debug C/C++.
+4. `tree-sitter` CLI 0.26.1 trở lên để cập nhật parser.
+5. Node.js/npm để Mason cài một số LSP và formatter.
+6. Python 3 để dùng Pyright/Debugpy.
+7. C/C++ compiler nếu muốn build và debug C/C++.
 
 LuaRocks và Go không cần cài cho cấu hình hiện tại.
 
@@ -41,6 +42,17 @@ sudo apt install -y git curl wget unzip tar ripgrep fd-find \
 
 mkdir -p "$HOME/.local/bin"
 ln -sfn /usr/bin/fdfind "$HOME/.local/bin/fd"
+```
+
+`nvim-treesitter` bản mới dùng `tree-sitter` CLI để build parser. Cài binary chính thức nhẹ hơn việc kéo thêm một bộ toolchain biên dịch:
+
+```bash
+mkdir -p /tmp/tree-sitter-cli
+curl -fL -o /tmp/tree-sitter-cli/tree-sitter.zip \
+  https://github.com/tree-sitter/tree-sitter/releases/download/v0.27.2/tree-sitter-cli-linux-x64.zip
+unzip -oq /tmp/tree-sitter-cli/tree-sitter.zip -d /tmp/tree-sitter-cli
+install -m 0755 /tmp/tree-sitter-cli/tree-sitter "$HOME/.local/bin/tree-sitter"
+tree-sitter --version
 ```
 
 ### Cài Neovim 0.12.6
@@ -122,7 +134,7 @@ Lazy sẽ cài plugin từ lockfile. Nếu cần đồng bộ thủ công:
 Cài LSP, formatter và debug adapter qua Mason:
 
 ```vim
-:MasonInstall lua-language-server pyright yaml-language-server typescript-language-server html-lsp clangd bash-language-server dockerfile-language-server json-lsp
+:MasonInstall lua-language-server pyright yaml-language-server html-lsp clangd bash-language-server dockerfile-language-server json-lsp
 :MasonInstall stylua black isort clang-format prettier yamlfmt shfmt
 :MasonInstall codelldb debugpy
 ```
@@ -155,6 +167,18 @@ git push
 ```
 
 `lazy-lock.json` phải được commit lên Git để máy khác clone repo và dùng đúng commit plugin.
+
+### Khi nâng cấp Neovim
+
+Không chỉ thay binary Neovim. Sau mỗi lần nâng major/minor:
+
+1. Kiểm tra phiên bản bằng `nvim --version`.
+2. Chạy `:Lazy sync` để cập nhật plugin tương thích.
+3. Chạy `:TSUpdate` hoặc cài lại parser bằng `:TSInstall <language>` nếu parser báo lỗi ABI/query.
+4. Chạy `:checkhealth`.
+5. Mở thử một file Lua, Markdown và file trong Neo-tree trước khi commit.
+
+Neovim 0.12 dùng API Treesitter mới, nên cấu hình này dùng branch `main` của `nvim-treesitter` và cần `tree-sitter` CLI.
 
 ## Xử lý lỗi thường gặp
 
