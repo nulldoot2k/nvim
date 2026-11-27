@@ -85,7 +85,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
       print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
     end, opts)
     map("n", "<leader>D", vim.lsp.buf.type_definition, opts)
-    map("n", "<leader>rn", vim.lsp.buf.rename, opts)
+    map("n", "<leader>rn", function()
+      if vim.fn.expand("<cword>") == "" then
+        vim.notify("Con tro chua dung tren symbol", vim.log.levels.INFO)
+        return
+      end
+      vim.lsp.buf.rename()
+    end, opts)
     map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts)
     map("n", "gr", vim.lsp.buf.references, opts)
     map("n", "<leader>f", function()
