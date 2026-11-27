@@ -1,29 +1,40 @@
 return {
-	"mfussenegger/nvim-dap",
-	dependencies = {
-		"leoluz/nvim-dap-go",
-		"rcarriga/nvim-dap-ui",
-    "tpope/vim-fugitive",
-    "nvim-neotest/nvim-nio",
-	},
-	config = function()
-    require("dapui").setup()
-		require("dap-go").setup()
+  "mfussenegger/nvim-dap",
+  lazy = true,
+  dependencies = {
+    { "rcarriga/nvim-dap-ui", dependencies = { "nvim-neotest/nvim-nio" } },
+    { "jay-babu/mason-nvim-dap.nvim", opts = { automatic_installation = false } },
+    {
+      "mfussenegger/nvim-dap-python",
+      ft = "python",
+      config = function()
+        require("dap-python").setup("python")
+      end,
+    },
+  },
+  keys = {
+    { "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "Toggle breakpoint" },
+    { "<leader>dc", function() require("dap").continue() end, desc = "Start or continue debugging" },
+    { "<leader>dx", function() require("dap").terminate() end, desc = "Terminate debugging" },
+    { "<leader>do", function() require("dap").step_over() end, desc = "Debug step over" },
+    { "<leader>di", function() require("dap").step_into() end, desc = "Debug step into" },
+    { "<leader>du", function() require("dapui").toggle() end, desc = "Toggle debug UI" },
+  },
+  config = function()
+    local dap = require("dap")
+    local dapui = require("dapui")
 
-		local dap, dapui = require("dap"), require("dapui")
+    dapui.setup()
+    require("mason-nvim-dap").setup({ automatic_installation = false })
 
-		dap.listeners.before.attach.dapui_config = function()
-			dapui.open()
-		end
-		dap.listeners.before.launch.dapui_config = function()
-			dapui.open()
-		end
-		dap.listeners.before.event_terminated.dapui_config = function()
-			dapui.close()
-		end
-		dap.listeners.before.event_exited.dapui_config = function()
-			dapui.close()
-		end
-
-	end,
+    dap.listeners.after.event_initialized["dapui_config"] = function()
+      dapui.open()
+    end
+    dap.listeners.before.event_terminated["dapui_config"] = function()
+      dapui.close()
+    end
+    dap.listeners.before.event_exited["dapui_config"] = function()
+      dapui.close()
+    end
+  end,
 }

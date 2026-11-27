@@ -43,14 +43,12 @@ Danh sách plugin đang được dùng trong cấu hình Neovim này.
 
 | Plugin | Công dụng |
 |---|---|
-| `neovim/nvim-lspconfig` | Cấu hình và khởi chạy language server cho Lua, Go, Python, YAML, TypeScript, HTML. |
+| `neovim/nvim-lspconfig` | Cấu hình và khởi chạy language server cho Lua, Python, YAML, TypeScript, HTML, C/C++, Bash, Docker và JSON. |
 | `hrsh7th/nvim-cmp` | Completion framework trong Neovim. |
 | `hrsh7th/cmp-nvim-lsp` | Nguồn completion từ LSP. |
 | `saadparwaiz1/cmp_luasnip` | Kết nối completion với LuaSnip. |
 | `L3MON4D3/LuaSnip` | Snippet engine. |
 | `onsails/lspkind.nvim` | Hiển thị icon và loại symbol trong completion menu. |
-| `nvimtools/none-ls.nvim` | Dùng formatter, linter và completion bên ngoài như một LSP source. |
-| `nvimtools/none-ls-extras.nvim` | Bổ sung source cho none-ls, hiện dùng cho ESLint. |
 | `zbirenbaum/copilot.lua` | Tích hợp GitHub Copilot. |
 | `zbirenbaum/copilot-cmp` | Đưa gợi ý Copilot vào completion menu của nvim-cmp. |
 
@@ -61,7 +59,7 @@ Danh sách plugin đang được dùng trong cấu hình Neovim này.
 | `tpope/vim-fugitive` | Làm việc với Git trực tiếp trong Neovim: status, commit, diff, merge. |
 | `lewis6991/gitsigns.nvim` | Hiển thị Git signs ở sign column và hỗ trợ thao tác hunk. |
 | `mfussenegger/nvim-dap` | Debug Adapter Protocol framework. |
-| `leoluz/nvim-dap-go` | Cấu hình DAP cho Go. |
+| `mfussenegger/nvim-dap-python` | Kết nối DAP với Python/debugpy. |
 | `rcarriga/nvim-dap-ui` | Giao diện cửa sổ debug: scopes, breakpoints, stack và REPL. |
 | `nvim-neotest/nvim-nio` | Thư viện async được nvim-dap-ui sử dụng. |
 

@@ -81,7 +81,6 @@
                 "name": "Ubuntu-22.04",
                 "source": "Windows.Terminal.Wsl",
                 "startingDirectory": "/mnt/c/Users/Asus"
-                // "startingDirectory": "//wsl$/Ubuntu-22.04/home/kitto2k"
             },
             {
                 "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",

@@ -1,6 +1,6 @@
 # Neovim Guide
 
-Cấu hình này dùng Neovim + Lazy.nvim. Phím leader mặc định là **Space**.
+Cấu hình này dùng Neovim 0.12.5 + Lazy.nvim. Phím leader mặc định là **Space**.
 
 ## 1. Quy tắc cơ bản
 
@@ -96,6 +96,8 @@ Remote SSH vẫn dùng được. Ví dụ:
 git@github.com:user/repo.git
 `@
 
+`lazy-lock.json` nên được commit lên Git. Khi clone trên máy mới, Lazy sẽ dùng lockfile để cài đúng commit plugin đã khóa; không nên thêm file này vào `.gitignore`.
+
 Neovim chuyển nó thành:
 
 `@text
@@ -136,16 +138,16 @@ LSP hiện được cấu hình cho các nhóm chính:
 - Markdown
 
 Muốn LSP hoạt động, language server tương ứng phải được cài trong Mason.
+LSP không tự tải lúc mở Neovim để giữ startup nhanh. Cài thủ công bằng `:MasonInstall <package>`.
 
 ## 6. Formatter
 
-`Space f` gọi LSP format. Formatter được quản lý qua Mason và none-ls:
+`Space f` gọi Conform trước, sau đó fallback về LSP nếu cần. Formatter được quản lý qua Mason:
 
 | Ngôn ngữ | Formatter |
 |---|---|
 | Lua | stylua |
 | Python | black, isort |
-| Go | gofumpt |
 | C/C++ | clang-format |
 | JavaScript/TypeScript/JSON/Markdown | prettier |
 | YAML | yamlfmt |
@@ -178,14 +180,45 @@ Preview trong Neovim dùng render-markdown, không cần Node/npm. Preview trìn
 | `Esc` hoặc `jk` | Thoát terminal mode về Normal mode |
 | `Ctrl-h/j/k/l` | Di chuyển từ terminal sang panel khác |
 
-## 9. Debug Go
+## 9. Debug C/C++ và Python
 
 | Phím | Công dụng |
 |---|---|
-| `Space dt` | Bật/tắt breakpoint |
-| `Space dc` | Continue |
+| `Space db` | Bật/tắt breakpoint |
+| `Space dc` | Bắt đầu hoặc tiếp tục debug |
 | `Space dx` | Dừng debug |
 | `Space do` | Step over |
+| `Space di` | Step into |
+| `Space du` | Bật/tắt debug UI |
+
+Debug được tối ưu trước cho C/C++ và Python. C/C++ dùng `codelldb` hoặc `gdb`; Python dùng `debugpy`.
+DAP chỉ được nạp khi bấm phím debug, không làm chậm startup Neovim.
+
+### Thêm ngôn ngữ debug mới
+
+1. Tìm tên adapter trong Mason: mở `:Mason`, tìm adapter tương ứng.
+2. Cài adapter, ví dụ:
+
+`@vim
+:MasonInstall delve
+:MasonInstall js-debug-adapter
+`@
+
+3. Kiểm tra filetype bằng `:set filetype?`.
+4. Nếu adapter có cấu hình mặc định, thêm package vào `mason-nvim-dap` hoặc plugin DAP riêng của ngôn ngữ.
+5. Thêm cấu hình launch trong `.vscode/launch.json` của project nếu cần.
+6. Đặt breakpoint bằng `Space db`, chạy bằng `Space dc`, xem UI bằng `Space du`.
+
+Các adapter thường dùng:
+
+| Ngôn ngữ | Mason adapter |
+|---|---|
+| Go | `delve` |
+| JavaScript/TypeScript | `js-debug-adapter` |
+| Rust | `codelldb` |
+| C#/.NET | `netcoredbg` |
+
+Nếu chưa biết adapter nào phù hợp, chạy `:Mason` và tra tên trên registry. Không cần chuyển plugin debug sang startup; giữ lazy-load để Neovim vẫn nhẹ.
 
 ## 10. Các lệnh kiểm tra nhanh
 
