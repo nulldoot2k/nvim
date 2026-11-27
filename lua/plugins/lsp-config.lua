@@ -27,11 +27,6 @@ return {
       vim.lsp.config('yamlls', {
         capabilities = capabilities,
       })
-      vim.lsp.config('ts_ls', {
-        filetypes = { "typescript", "typescriptreact", "typescript.tsx", "javascript", "javascriptreact", "javascript.jsx" }, -- Loại bỏ "typescript-language-server"
-        capabilities = capabilities,
-        cmd = { "typescript-language-server", "--stdio" }, -- Sửa .cmd thành đúng tên lệnh
-      })
       vim.lsp.config('html', {
         capabilities = capabilities,
       })
@@ -62,7 +57,6 @@ return {
       -- Bật các language server
       vim.lsp.enable('pyright')
       vim.lsp.enable('yamlls')
-      vim.lsp.enable('ts_ls')
       vim.lsp.enable('html')
       vim.lsp.enable('lua_ls')
       vim.lsp.enable('clangd')

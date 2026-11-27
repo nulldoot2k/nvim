@@ -8,8 +8,6 @@ return {
         python = { "isort", "black" },
         javascript = { "prettier" },
         javascriptreact = { "prettier" },
-        typescript = { "prettier" },
-        typescriptreact = { "prettier" },
         json = { "prettier" },
         jsonc = { "prettier" },
         markdown = { "prettier" },

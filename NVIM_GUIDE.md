@@ -16,6 +16,7 @@ Cấu hình này dùng Neovim 0.12.5 + Lazy.nvim. Phím leader mặc định là
 | `q` | Đóng cửa sổ hiện tại |
 | `Space qq` | Thoát toàn bộ Neovim |
 | `Space rr` | Reload options và keymaps |
+| `Space c` | Chọn nhiều colorscheme và màu nền |
 
 ## 2. Cửa sổ và panel
 
@@ -131,7 +132,7 @@ LSP hiện được cấu hình cho các nhóm chính:
 - C/C++
 - YAML
 - JSON
-- TypeScript/JavaScript
+- JavaScript
 - HTML/CSS
 - Bash/Shell
 - Dockerfile
@@ -149,7 +150,7 @@ LSP không tự tải lúc mở Neovim để giữ startup nhanh. Cài thủ cô
 | Lua | stylua |
 | Python | black, isort |
 | C/C++ | clang-format |
-| JavaScript/TypeScript/JSON/Markdown | prettier |
+| JavaScript/JSON/Markdown | prettier |
 | YAML | yamlfmt |
 | Bash | shfmt |
 
@@ -214,8 +215,6 @@ Các adapter thường dùng:
 | Ngôn ngữ | Mason adapter |
 |---|---|
 | Go | `delve` |
-| JavaScript/TypeScript | `js-debug-adapter` |
-| Rust | `codelldb` |
 | C#/.NET | `netcoredbg` |
 
 Nếu chưa biết adapter nào phù hợp, chạy `:Mason` và tra tên trên registry. Không cần chuyển plugin debug sang startup; giữ lazy-load để Neovim vẫn nhẹ.
