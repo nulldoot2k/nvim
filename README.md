@@ -226,3 +226,73 @@ Preview trong Neovim dùng render-markdown.nvim; preview trình duyệt dùng ma
 - [Mason.nvim](https://github.com/mason-org/mason.nvim)
 - [Conform.nvim](https://github.com/stevearc/conform.nvim)
 - [nvim-dap](https://github.com/mfussenegger/nvim-dap)
+
+## AI coding assistant (local, no API key required)
+
+This configuration integrates CodeCompanion with local Ollama. The plugin is open source, and Ollama runs the model on your machine, so no OpenAI or Gemini API key is required.
+
+### Install Ollama and a model
+
+Install Ollama from https://ollama.com, then pull a model:
+
+~~~bash
+ollama pull qwen3:8b
+ollama list
+~~~
+
+Ollama should be running at http://localhost:11434. If Neovim runs in WSL while Ollama runs on Windows and the connection fails, set OLLAMA_HOST to an address reachable from WSL.
+
+The default model is qwen3:8b. Change it in lua/plugins/ai.lua if needed. Agent workflows work best with models that support tool calling.
+
+### Keymaps
+
+| Key | Action |
+|---|---|
+| Space ai | Toggle AI chat |
+| Space ac | Open a new chat; in Visual mode, send the selection |
+| Space ae | Inline AI edit |
+| Space aa | Open AI actions |
+
+Check the plugin:
+
+~~~vim
+:checkhealth codecompanion
+:CodeCompanionChat
+~~~
+
+Neovim still starts normally if Ollama or the model is not installed; only the AI commands will report that Ollama is unavailable.
+
+## AI coding assistant (local, no API key required)
+
+This configuration integrates CodeCompanion with local Ollama. The plugin is open source, and Ollama runs the model on your machine, so no OpenAI or Gemini API key is required.
+
+### Install Ollama and a model
+
+Install Ollama from https://ollama.com, then pull a model:
+
+~~~bash
+ollama pull qwen3:8b
+ollama list
+~~~
+
+Ollama should be running at http://localhost:11434. If Neovim runs in WSL while Ollama runs on Windows and the connection fails, set OLLAMA_HOST to an address reachable from WSL.
+
+The default model is qwen3:8b. Change it in lua/plugins/ai.lua if needed. Agent workflows work best with models that support tool calling.
+
+### Keymaps
+
+| Key | Action |
+|---|---|
+| Space ai | Toggle AI chat |
+| Space ac | Open a new chat; in Visual mode, send the selection |
+| Space ae | Inline AI edit |
+| Space aa | Open AI actions |
+
+Check the plugin:
+
+~~~vim
+:checkhealth codecompanion
+:CodeCompanionChat
+~~~
+
+Neovim still starts normally if Ollama or the model is not installed; only the AI commands will report that Ollama is unavailable.
