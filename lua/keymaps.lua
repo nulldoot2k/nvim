@@ -706,15 +706,38 @@ local function create_file_in_current_directory()
         end
         submitted = true
         cleanup_input_row()
-        local path = vim.fn.fnamemodify(directory .. "/" .. name, ":p")
-        if vim.fn.filereadable(path) == 1 then
-          vim.notify("File already exists: " .. path, vim.log.levels.WARN)
+        local is_directory = name:sub(-1) == "/"
+        local clean_name = name:gsub("/+$", "")
+        if clean_name == "" then
+          vim.notify("A file or directory name is required", vim.log.levels.WARN)
           return
         end
-        vim.fn.mkdir(vim.fn.fnamemodify(path, ":h"), "p")
-        vim.fn.writefile({}, path)
+
+        local path = vim.fn.fnamemodify(directory .. "/" .. clean_name, ":p")
+        if vim.fn.filereadable(path) == 1 or vim.fn.isdirectory(path) == 1 then
+          vim.notify("Already exists: " .. path, vim.log.levels.WARN)
+          return
+        end
+
+        if is_directory then
+          -- A trailing slash means “create a directory”, matching Neo-tree and
+          -- VS Code. Never call writefile() on a directory.
+          if vim.fn.mkdir(path, "p") == 0 then
+            vim.notify("Could not create directory: " .. path, vim.log.levels.ERROR)
+            return
+          end
+        else
+          vim.fn.mkdir(vim.fn.fnamemodify(path, ":h"), "p")
+          if vim.fn.writefile({}, path) ~= 0 then
+            vim.notify("Could not create file: " .. path, vim.log.levels.ERROR)
+            return
+          end
+        end
+
         require("neo-tree.sources.manager").refresh("filesystem")
-        vim.cmd("edit " .. vim.fn.fnameescape(path))
+        if not is_directory then
+          vim.cmd("edit " .. vim.fn.fnameescape(path))
+        end
       end
     })
     require("neo-tree.ui.inputs").show_input(input, cleanup_input_row)
