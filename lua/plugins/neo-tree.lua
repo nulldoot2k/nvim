@@ -9,10 +9,30 @@ return {
 	},
 	config = function()
 		require("neo-tree").setup({
+			-- Start from the editor window next to Neo-tree. This avoids reusing
+			-- the right-side chat window while still allowing Alpha to be replaced
+			-- by the first real file opened.
+			open_files_in_last_window = false,
+			open_files_do_not_replace_types = {
+				"terminal",
+				"Trouble",
+				"qf",
+				"edgy",
+				"neo-tree",
+				"neo-tree-popup",
+				"codecompanion",
+				"codecompanion_chat_input",
+			},
 			filesystem = {
+			follow_current_file = {
+				enabled = true,
+				leave_dirs_open = true,
+			},
 				window = {
 					mappings = {
 						["w"] = "open",
+						["<cr>"] = "open",
+						["<2-LeftMouse>"] = "open",
 						["s"] = "open_with_window_picker",
 						["<A-h>"] = "toggle_hidden",
 					},

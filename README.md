@@ -262,37 +262,28 @@ Check the plugin:
 
 Neovim still starts normally if Ollama or the model is not installed; only the AI commands will report that Ollama is unavailable.
 
-## AI coding assistant (local, no API key required)
+## AI chat local
 
-This configuration integrates CodeCompanion with local Ollama. The plugin is open source, and Ollama runs the model on your machine, so no OpenAI or Gemini API key is required.
+Neovim có CodeCompanion kết nối Ollama local với model qwen3:4b. Không cần API key.
 
-### Install Ollama and a model
+Bố cục mặc định:
 
-Install Ollama from https://ollama.com, then pull a model:
+    ┌──────────────────┬──────────────────────────────────────────────┬──────────────┐
+    │ treesitter       │                  code chính                  │   chatAI     │
+    └──────────────────┴──────────────────────────────────────────────┴──────────────┘
 
-~~~bash
-ollama pull qwen3:8b
-ollama list
-~~~
+Phím tắt:
 
-Ollama should be running at http://localhost:11434. If Neovim runs in WSL while Ollama runs on Windows and the connection fails, set OLLAMA_HOST to an address reachable from WSL.
+- Space ai: bật/tắt chatAI bên phải.
+- Thanh tiêu đề chat có [ ] để phóng to/thu nhỏ và × để đóng bằng chuột.
+- Chat mặc định rộng khoảng 32% màn hình; Shift-h/l/j/k để resize cửa sổ hiện tại.
+- Space ac: tạo chat mới.
+- Space ar: khôi phục conversation đã lưu.
+- Space ae: AI chỉnh sửa code.
+- Space aa: Action Palette.
+- Space as: mở Ollama monitor ở giữa màn hình; chỉ xem, tự refresh mỗi giây và tự đóng khi mất focus.
+- Khi đang xử lý: hiện processing; hoàn tất: done; về Normal nhấn q để stop, hoặc nhấn Ctrl-c ngay khi đang nhập; g4 để cancel tool.
+- Space am trong chat: phóng to toàn màn hình; nhấn lại để thu nhỏ về panel bên phải.
+- Space am ngoài chat: bật/tắt Aerial Outline.
 
-The default model is qwen3:8b. Change it in lua/plugins/ai.lua if needed. Agent workflows work best with models that support tool calling.
-
-### Keymaps
-
-| Key | Action |
-|---|---|
-| Space ai | Toggle AI chat |
-| Space ac | Open a new chat; in Visual mode, send the selection |
-| Space ae | Inline AI edit |
-| Space aa | Open AI actions |
-
-Check the plugin:
-
-~~~vim
-:checkhealth codecompanion
-:CodeCompanionChat
-~~~
-
-Neovim still starts normally if Ollama or the model is not installed; only the AI commands will report that Ollama is unavailable.
+Conversation tự động lưu tại ~/.local/share/nvim/codecompanion/sessions/, có thể xóa thủ công để dọn dung lượng. Khi nhiều Neovim cùng dùng AI, Ollama được dùng chung; chỉ instance cuối cùng mới dừng server do Neovim tự khởi động.

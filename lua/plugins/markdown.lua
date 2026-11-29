@@ -72,7 +72,6 @@ local function setup_keymaps()
       local opts = { buffer = args.buf, silent = true }
       if vim.bo[args.buf].buftype == "nofile" then
         vim.bo[args.buf].bufhidden = "wipe"
-        vim.wo.winfixbuf = true
         vim.wo.cursorline = false
         vim.keymap.set("n", "q", close_preview, vim.tbl_extend("force", opts, {
           desc = "Close Markdown preview",
@@ -83,7 +82,7 @@ local function setup_keymaps()
         return
       end
 
-      vim.keymap.set("n", "q", quit_source, vim.tbl_extend("force", opts, {
+      vim.keymap.set("n", "q", function() require("keymaps").quit_or_close_chat() end, vim.tbl_extend("force", opts, {
         desc = "Quit Markdown source",
       }))
       vim.keymap.set("n", "<leader>mp", toggle_preview, vim.tbl_extend("force", opts, {
@@ -103,7 +102,6 @@ local function setup_keymaps()
     callback = function(args)
       if vim.bo[args.buf].buftype == "nofile" and vim.bo[args.buf].filetype == "markdown" then
         vim.bo[args.buf].bufhidden = "wipe"
-        vim.wo.winfixbuf = true
         vim.wo.cursorline = false
         vim.keymap.set("n", "q", close_preview, {
           buffer = args.buf,

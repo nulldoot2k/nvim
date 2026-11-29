@@ -1,5 +1,0 @@
---- lua/plugins/neo-tree.lua
-+++ lua/plugins/neo-tree.lua
-@@ -21 +21 @@
--				mappings = { ["w"] = "open" },
-+				mappings = { ["w"] = "open", ["s"] = function() end },
