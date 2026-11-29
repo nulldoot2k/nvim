@@ -174,7 +174,7 @@ Không chỉ thay binary Neovim. Sau mỗi lần nâng major/minor:
 
 1. Kiểm tra phiên bản bằng `nvim --version`.
 2. Chạy `:Lazy sync` để cập nhật plugin tương thích.
-3. Chạy `:TSUpdate` hoặc cài lại parser bằng `:TSInstall <language>` nếu parser báo lỗi ABI/query.
+3. Chạy TSUpdate để cập nhật parser theo query của plugin. Nếu parser báo lỗi ABI/query, rebuild bằng TSInstall! language (ví dụ TSInstall! vim).
 4. Chạy `:checkhealth`.
 5. Mở thử một file Lua, Markdown và file trong Neo-tree trước khi commit.
 

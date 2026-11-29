@@ -1,6 +1,7 @@
 # Neovim Guide
 
-Cấu hình này dùng Neovim 0.12.5 + Lazy.nvim. Phím leader mặc định là **Space**.
+Cấu hình này dùng Neovim 0.12.6 + Lazy.nvim. Phím leader mặc định là **Space**.
+Sau khi cài mới hoặc cập nhật nvim-treesitter, chạy lệnh TSUpdate; nếu gặp lỗi Invalid node type, dùng TSInstall! language để rebuild parser.
 
 ## 1. Quy tắc cơ bản
 
