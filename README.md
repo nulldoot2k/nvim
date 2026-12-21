@@ -19,9 +19,8 @@ Danh sách plugin: [PLUGINS.md](PLUGINS.md). Hướng dẫn phím tắt: [NVIM_G
 
 ```bash
 brew install neovim ripgrep fd fzf jq
-mkdir -p "$HOME/Personal" "$HOME/.config"
-git clone -b macos git@github.com:nulldoot2k/nvim.git "$HOME/Personal/nvim"
-ln -sfn "$HOME/Personal/nvim" "$HOME/.config/nvim"
+mkdir -p "$HOME/.config"
+git clone -b macos git@github.com:nulldoot2k/nvim.git "$HOME/.config/nvim"
 nvim
 ```
 
