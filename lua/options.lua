@@ -81,7 +81,7 @@ g.cmp_enabled = true
 g.lsp_handlers_enabled = true
 g.codelens_enabled = true
 
--- Clipboard: Windows clipboard when running inside WSL, xclip elsewhere.
+-- Clipboard: Windows clipboard in WSL, macOS pasteboard on macOS, xclip elsewhere.
 local function is_wsl()
   return vim.loop.os_uname().release:lower():find("microsoft") ~= nil
 end
@@ -98,6 +98,19 @@ if is_wsl() then
       ["*"] = "win32yank.exe -o --lf",
     },
     cache_enabled = true,
+  }
+elseif vim.fn.has("mac") == 1 then
+  g.clipboard = {
+    name = "macOS-pbcopy",
+    copy = {
+      ["+"] = "pbcopy",
+      ["*"] = "pbcopy",
+    },
+    paste = {
+      ["+"] = "pbpaste",
+      ["*"] = "pbpaste",
+    },
+    cache_enabled = false,
   }
 else
   g.clipboard = {
