@@ -1,6 +1,6 @@
 # Neovim configuration
 
-Cấu hình Neovim tối ưu cho Bash, WSL2 và Linux. Neovim là editor chính; Vim mặc định của hệ điều hành không được sử dụng.
+Cấu hình Neovim tối ưu cho macOS, Bash, WSL2 và Linux. Neovim là editor chính; Vim mặc định của hệ điều hành không được sử dụng.
 
 ## Tính năng chính
 
@@ -14,6 +14,18 @@ Cấu hình Neovim tối ưu cho Bash, WSL2 và Linux. Neovim là editor chính;
 - Neo-tree, Telescope, terminal và Trouble.
 
 Danh sách plugin: [PLUGINS.md](PLUGINS.md). Hướng dẫn phím tắt: [NVIM_GUIDE.md](NVIM_GUIDE.md).
+
+## macOS (branch `macos`)
+
+```bash
+brew install neovim ripgrep fd fzf jq
+mkdir -p "$HOME/Personal" "$HOME/.config"
+git clone -b macos git@github.com:nulldoot2k/nvim.git "$HOME/Personal/nvim"
+ln -sfn "$HOME/Personal/nvim" "$HOME/.config/nvim"
+nvim
+```
+
+Clipboard trên macOS dùng sẵn `pbcopy/pbpaste`. Lần đầu mở Neovim, Lazy sẽ cài plugin theo `lazy-lock.json`. Kiểm tra bằng `:checkhealth` và `:Lazy`.
 
 ## Cần cài nhiều không?
 
