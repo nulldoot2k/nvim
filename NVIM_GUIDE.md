@@ -35,7 +35,7 @@ Trong Neo-tree:
 
 - `w`: mở file vào panel hiện tại.
 - `s`: mở file bằng window picker; khi có nhiều panel, chọn ký tự màu tương ứng như `F`, `J`, `D`.
-- `Alt-h`: bật/tắt file ẩn.
+- `Alt-h` / `Option-h` trên macOS: bật/tắt file ẩn.
 - `Ctrl-b`: bật/tắt Neo-tree.
 - `Ctrl-n`: tạo file mới trong thư mục của file hiện tại; nhập tên rồi Enter để mở, Esc để hủy.
 - `Space bf`: mở danh sách buffer dạng float.

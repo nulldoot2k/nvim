@@ -26,6 +26,8 @@ nvim
 
 Clipboard trên macOS dùng sẵn `pbcopy/pbpaste`. Lần đầu mở Neovim, Lazy sẽ cài plugin theo `lazy-lock.json`. Kiểm tra bằng `:checkhealth` và `:Lazy`.
 
+Trong Terminal macOS, bật `Use Option as Meta key` tại `Terminal → Settings → Profiles → Keyboard` để dùng `Option` như `Alt` trong Neovim. Trong Neo-tree, `Option + H` bật/tắt file ẩn.
+
 ## Cần cài nhiều không?
 
 Không cần cài thủ công từng plugin. Sau khi mở Neovim, Lazy tự cài plugin theo `lazy-lock.json`.

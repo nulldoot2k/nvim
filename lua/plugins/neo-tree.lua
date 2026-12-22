@@ -35,6 +35,7 @@ return {
 						["<2-LeftMouse>"] = "open",
 						["s"] = "open_with_window_picker",
 						["<A-h>"] = "toggle_hidden",
+						["˙"] = "toggle_hidden",
 					},
 				},
 			},
